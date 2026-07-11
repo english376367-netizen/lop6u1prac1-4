@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Trắc Nghiệm Tiếng Anh</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+        }
+        .question-block {
+            background-color: #f1f5f9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .option-label:hover {
+            background-color: #f8fafc;
+        }
+        .option-label input {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+        /* Style trạng thái chấm điểm */
+        .question-block.correct {
+            border-left-color: #10b981;
+            background-color: #ecfdf5;
+        }
+        .question-block.wrong {
+            border-left-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 15px;
+            background-color: #ffffff;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+            border: 1px dashed #cbd5e1;
+        }
+        .question-block.correct .feedback {
+            border-color: #a7f3d0;
+            color: #065f46;
+        }
+        .question-block.wrong .feedback {
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+        .btn-submit {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto 10px;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover { background-color: #1d4ed8; }
+        .result-panel {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>V. Choose the best answer to complete each of the following sentences.</h2>
+    <form id="quiz-form">
+
+        <!-- Câu 1 -->
+        <div class="question-block" id="q1">
+            <div class="question-text">1. I sometimes _________ to the cinema.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q1" value="A"> A. go</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B. goes</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C. going</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> D. to go</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-block" id="q2">
+            <div class="question-text">2. Tom _________ football every weekend.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q2" value="A"> A. studies</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> B. has</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> C. plays</label>
+                <label class="option-label"><input type="radio" name="q2" value="D"> D. does</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-block" id="q3">
+            <div class="question-text">3. We enjoy our summer camping _________ foreign friends.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q3" value="A"> A. with</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> B. of</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> C. in</label>
+                <label class="option-label"><input type="radio" name="q3" value="D"> D. at</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-block" id="q4">
+            <div class="question-text">4. What _________ Ba often do on Sundays? He plays soccer.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q4" value="A"> A. is</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> B. does</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> C. do</label>
+                <label class="option-label"><input type="radio" name="q4" value="D"> D. would</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 5 -->
+        <div class="question-block" id="q5">
+            <div class="question-text">5. Minh often goes _________ in the mountains on the weekend.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q5" value="A"> A. walking</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> B. walks</label>
+                <label class="option-label"><input type="radio" name="q5" value="C"> C. walk</label>
+                <label class="option-label"><input type="radio" name="q5" value="D"> D. to walk</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 6 -->
+        <div class="question-block" id="q6">
+            <div class="question-text">6. My father is _________ man.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q6" value="A"> A. a old</label>
+                <label class="option-label"><input type="radio" name="q6" value="B"> B. an old</label>
+                <label class="option-label"><input type="radio" name="q6" value="C"> C. not young</label>
+                <label class="option-label"><input type="radio" name="q6" value="D"> D. not very young</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 7 -->
+        <div class="question-block" id="q7">
+            <div class="question-text">7. He doesn't have _________ money.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q7" value="A"> A. a</label>
+                <label class="option-label"><input type="radio" name="q7" value="B"> B. an</label>
+                <label class="option-label"><input type="radio" name="q7" value="C"> C. some</label>
+                <label class="option-label"><input type="radio" name="q7" value="D"> D. any</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 8 -->
+        <div class="question-block" id="q8">
+            <div class="question-text">8. “_________ books are they?” __ They’re mine.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q8" value="A"> A. What</label>
+                <label class="option-label"><input type="radio" name="q8" value="B"> B. Who</label>
+                <label class="option-label"><input type="radio" name="q8" value="C"> C. Whose</label>
+                <label class="option-label"><input type="radio" name="q8" value="D"> D. Which</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 9 -->
+        <div class="question-block" id="q9">
+            <div class="question-text">9. Don’t buy _________ bread at the shop. There’s a lot of in the kitchen.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q9" value="A"> A. any</label>
+                <label class="option-label"><input type="radio" name="q9" value="B"> B. some</label>
+                <label class="option-label"><input type="radio" name="q9" value="C"> C. a</label>
+                <label class="option-label"><input type="radio" name="q9" value="D"> D. many</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 10 -->
+        <div class="question-block" id="q10">
+            <div class="question-text">10. He _________ the cinema often.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q10" value="A"> A. don’t goes</label>
+                <label class="option-label"><input type="radio" name="q10" value="B"> B. doesn’t goes</label>
+                <label class="option-label"><input type="radio" name="q10" value="C"> C. doesn’t go</label>
+                <label class="option-label"><input type="radio" name="q10" value="D"> D. don’t go</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 11 -->
+        <div class="question-block" id="q11">
+            <div class="question-text">11. Are there many tall trees in the park? __ “_________”</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q11" value="A"> A. Yes, there is</label>
+                <label class="option-label"><input type="radio" name="q11" value="B"> B. Yes, there are</label>
+                <label class="option-label"><input type="radio" name="q11" value="C"> C. Yes, it is</label>
+                <label class="option-label"><input type="radio" name="q11" value="D"> D. Yes, they are</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 12 -->
+        <div class="question-block" id="q12">
+            <div class="question-text">12. How often do you surf on the Internet? __ “_________”</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q12" value="A"> A. Yes, a lot</label>
+                <label class="option-label"><input type="radio" name="q12" value="B"> B. Every day</label>
+                <label class="option-label"><input type="radio" name="q12" value="C"> C. Yes, I do</label>
+                <label class="option-label"><input type="radio" name="q12" value="D"> D. In my free time</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 13 -->
+        <div class="question-block" id="q13">
+            <div class="question-text">13. How _________ your father _________ to work?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q13" value="A"> A. do – travel</label>
+                <label class="option-label"><input type="radio" name="q13" value="B"> B. is - travel</label>
+                <label class="option-label"><input type="radio" name="q13" value="C"> C. are – travel</label>
+                <label class="option-label"><input type="radio" name="q13" value="D"> D. does – travel</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 14 -->
+        <div class="question-block" id="q14">
+            <div class="question-text">14. At lunchtime, you can _________ lunch in the school canteen.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q14" value="A"> A. be</label>
+                <label class="option-label"><input type="radio" name="q14" value="B"> B. go</label>
+                <label class="option-label"><input type="radio" name="q14" value="C"> C. do</label>
+                <label class="option-label"><input type="radio" name="q14" value="D"> D. have</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 15 -->
+        <div class="question-block" id="q15">
+            <div class="question-text">15. _________ morning exercise is good for you.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q15" value="A"> A. doing</label>
+                <label class="option-label"><input type="radio" name="q15" value="B"> B. studying</label>
+                <label class="option-label"><input type="radio" name="q15" value="C"> C. having</label>
+                <label class="option-label"><input type="radio" name="q15" value="D"> D. playing</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 16 -->
+        <div class="question-block" id="q16">
+            <div class="question-text">16. At break time, I go to the library and _________ books.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q16" value="A"> A. go</label>
+                <label class="option-label"><input type="radio" name="q16" value="B"> B. read</label>
+                <label class="option-label"><input type="radio" name="q16" value="C"> C. play</label>
+                <label class="option-label"><input type="radio" name="q16" value="D"> D. listen</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 17 -->
+        <div class="question-block" id="q17">
+            <div class="question-text">17. Listening to music is one of the most popular leisure _________.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q17" value="A"> A. kindergarten</label>
+                <label class="option-label"><input type="radio" name="q17" value="B"> B. activities</label>
+                <label class="option-label"><input type="radio" name="q17" value="C"> C. hobby</label>
+                <label class="option-label"><input type="radio" name="q17" value="D"> D. equipments</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 18 -->
+        <div class="question-block" id="q18">
+            <div class="question-text">18. My son is just 2 years old and he is in _________ now.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q18" value="A"> A. kindergarten</label>
+                <label class="option-label"><input type="radio" name="q18" value="B"> B. secondary school</label>
+                <label class="option-label"><input type="radio" name="q18" value="C"> C. overseas</label>
+                <label class="option-label"><input type="radio" name="q18" value="D"> D. high school</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 19 -->
+        <div class="question-block" id="q19">
+            <div class="question-text">19. I don’t like to _________ money from friends.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q19" value="A"> A. pay</label>
+                <label class="option-label"><input type="radio" name="q19" value="B"> B. knock</label>
+                <label class="option-label"><input type="radio" name="q19" value="C"> C. borrow</label>
+                <label class="option-label"><input type="radio" name="q19" value="D"> D. help</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 20 -->
+        <div class="question-block" id="q20">
+            <div class="question-text">20. We only have time for a snack at _________.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q20" value="A"> A. lunch</label>
+                <label class="option-label"><input type="radio" name="q20" value="B"> B. gym</label>
+                <label class="option-label"><input type="radio" name="q20" value="C"> C. meals</label>
+                <label class="option-label"><input type="radio" name="q20" value="D"> D. break time</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 21 -->
+        <div class="question-block" id="q21">
+            <div class="question-text">21. Do you know where our new _________ is? Our teacher wants to meet him.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q21" value="A"> A. poem</label>
+                <label class="option-label"><input type="radio" name="q21" value="B"> B. classmate</label>
+                <label class="option-label"><input type="radio" name="q21" value="C"> C. swimming pool</label>
+                <label class="option-label"><input type="radio" name="q21" value="D"> D. gym</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 22 -->
+        <div class="question-block" id="q22">
+            <div class="question-text">22. In order to keep _________, you should eat well and exercise regularly.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q22" value="A"> A. warm</label>
+                <label class="option-label"><input type="radio" name="q22" value="B"> B. excited</label>
+                <label class="option-label"><input type="radio" name="q22" value="C"> C. healthy</label>
+                <label class="option-label"><input type="radio" name="q22" value="D"> D. quiet</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 23 -->
+        <div class="question-block" id="q23">
+            <div class="question-text">23. My sister always has a lot of new ideas. She’s a _________ person.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q23" value="A"> A. creative</label>
+                <label class="option-label"><input type="radio" name="q23" value="B"> B. hard-working</label>
+                <label class="option-label"><input type="radio" name="q23" value="C"> C. quiet</label>
+                <label class="option-label"><input type="radio" name="q23" value="D"> D. healthy</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 24 -->
+        <div class="question-block" id="q24">
+            <div class="question-text">24. Don’t go climbing without the necessary _________.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q24" value="A"> A. uniform</label>
+                <label class="option-label"><input type="radio" name="q24" value="B"> B. pocket money</label>
+                <label class="option-label"><input type="radio" name="q24" value="C"> C. equipment</label>
+                <label class="option-label"><input type="radio" name="q24" value="D"> D. share</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Câu 25 -->
+        <div class="question-block" id="q25">
+            <div class="question-text">25. _________ Bobby often _________ physics experiment after school?</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q25" value="A"> A. Does – do</label>
+                <label class="option-label"><input type="radio" name="q25" value="B"> B. Is – do</label>
+                <label class="option-label"><input type="radio" name="q25" value="C"> C. Does – doing</label>
+                <label class="option-label"><input type="radio" name="q25" value="D"> D. Is – does</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkAnswers()">Nộp bài & Kiểm tra đáp án</button>
+    </form>
+
+    <div class="result-panel" id="result-box"></div>
+</div>
+
+<script>
+const quizData = {
+    q1: { ans: "A", detail: "Chủ ngữ 'I' đi với động từ nguyên thể ở thì hiện tại đơn. Chọn 'go'." },
+    q2: { ans: "C", detail: "Cụm từ cố định 'play football' (chơi bóng đá). Chủ ngữ 'Tom' số ít nên chọn 'plays'." },
+    q3: { ans: "A", detail: "Giới từ 'with' mang nghĩa là 'với' (với những người bạn nước ngoài)." },
+    q4: { ans: "B", detail: "Chủ ngữ 'Ba' ngôi thứ 3 số ít, câu hỏi hiện tại đơn sử dụng trợ động từ 'does'." },
+    q5: { ans: "A", detail: "Cấu trúc 'go + V-ing' chỉ hoạt động dã ngoại giải trí, ở đây là 'go walking' (đi bộ)." },
+    q6: { ans: "B", detail: "Từ 'old' bắt đầu bằng một nguyên âm 'o', vì vậy phải dùng mạo từ 'an'. Chọn 'an old'." },
+    q7: { ans: "D", detail: "Câu phủ định ('doesn't have') kết hợp danh từ không đếm được sử dụng 'any'." },
+    q8: { ans: "C", detail: "Câu trả lời 'They’re mine' (Chúng là của tôi) biểu thị sở hữu, nên từ hỏi phải là 'Whose' (Của ai)." },
+    q9: { ans: "A", detail: "Câu mệnh lệnh phủ định 'Don't buy' dùng 'any' với danh từ không đếm được 'bread'." },
+    q10: { ans: "C", detail: "Chủ ngữ 'He' số ít, thể phủ định mượn trợ động từ 'doesn't' và động từ chính 'go' đưa về nguyên thể." },
+    q11: { ans: "B", detail: "Câu hỏi bắt đầu bằng 'Are there...?', câu trả lời khẳng định chuẩn xác phải là 'Yes, there are'." },
+    q12: { ans: "B", detail: "Câu hỏi tần suất 'How often' (Bao lâu một lần), câu trả lời thích hợp là 'Every day' (Mỗi ngày)." },
+    q13: { ans: "D", detail: "Chủ ngữ 'your father' số ít nên dùng trợ động từ 'does', động từ chính 'travel' giữ nguyên thể." },
+    q14: { ans: "D", detail: "Cụm động từ cố định: 'have lunch' có nghĩa là ăn trưa." },
+    q15: { ans: "A", detail: "Cụm từ 'do morning exercise' (tập thể dục buổi sáng). Đứng đầu câu làm chủ ngữ ta dùng V-ing: 'doing'." },
+    q16: { ans: "B", detail: "Động từ tương thích với tân ngữ 'books' (sách) là 'read' (đọc sách)." },
+    q17: { ans: "B", detail: "Cụm từ ghép: 'leisure activities' mang nghĩa là các hoạt động giải trí, vui chơi lúc rảnh rỗi." },
+    q18: { ans: "A", detail: "Cháu bé mới 2 tuổi ('2 years old') nên chỉ có thể học ở trường mầm non - 'kindergarten'." },
+    q19: { ans: "C", detail: "Cấu trúc 'borrow money from somebody': vay/mượn tiền từ ai đó." },
+    q20: { ans: "D", detail: "Cụm từ 'at break time' có nghĩa là vào giờ ra chơi, giờ nghỉ giải lao." },
+    q21: { ans: "B", detail: "Vế sau có từ 'him' (anh ấy) chỉ người, và giáo viên muốn gặp -> chọn người là 'classmate' (bạn cùng lớp)." },
+    q22: { ans: "C", detail: "Cụm thành ngữ 'keep healthy' nghĩa là giữ gìn sức khỏe, cơ thể lành mạnh khỏe khoắn." },
+    q23: { ans: "A", detail: "Có nhiều ý tưởng mới ('a lot of new ideas') chứng tỏ đó là một người rất sáng tạo - 'creative'." },
+    q24: { ans: "C", detail: "Cụm từ 'necessary equipment': các trang thiết bị cần thiết (cho việc leo núi)." },
+    q25: { ans: "A", detail: "Chủ ngữ 'Bobby' số ít dùng trợ động từ 'Does', cụm hành động làm thí nghiệm là 'do physics experiment' nguyên thể." }
+};
+
+function checkAnswers() {
+    let correctCount = 0;
+    const totalQuestions = Object.keys(quizData).length;
+
+    for (let qId in quizData) {
+        const block = document.getElementById(qId);
+        const selectedOpt = document.querySelector(`input[name="${qId}"]:checked`);
+        const feedbackDiv = block.querySelector(".feedback");
+        
+        block.classList.remove("correct", "wrong");
+        
+        if (selectedOpt) {
+            const userAns = selectedOpt.value;
+            if (userAns === quizData[qId].ans) {
+                block.classList.add("correct");
+                feedbackDiv.innerHTML = `<strong>Chính xác!</strong> ${quizData[qId].detail}`;
+                correctCount++;
+            } else {
+                block.classList.add("wrong");
+                feedbackDiv.innerHTML = `<strong>Chưa đúng!</strong> Bạn chọn ${userAns}. Đáp án đúng là <strong>${quizData[qId].ans}</strong>. <br><em>Giải thích:</em> ${quizData[qId].detail}`;
+            }
+        } else {
+            // Không chọn đáp án
+            block.classList.add("wrong");
+            feedbackDiv.innerHTML = `<strong>Bạn bỏ trống câu này!</strong> Đáp án đúng là <strong>${quizData[qId].ans}</strong>. <br><em>Giải thích:</em> ${quizData[qId].detail}`;
+        }
+        feedbackDiv.style.display = "block";
+    }
+
+    const resultBox = document.getElementById("result-box");
+    resultBox.innerHTML = `Chúc mừng! Bạn đã hoàn thành bài tập với số điểm: ${correctCount} / ${totalQuestions} câu đúng.`;
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
